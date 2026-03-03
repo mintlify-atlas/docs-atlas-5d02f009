@@ -1,0 +1,129 @@
+{
+  "projectType": "api-service",
+  "projectName": "KDS Backend",
+  "projectDescription": "Kitchen Display System backend built with NestJS using Clean Architecture, Hexagonal Architecture, and Domain-Driven Design",
+  "theme": "aspen",
+  "primaryColor": "#00ACC1",
+  "lightColor": "#4DD0E1",
+  "darkColor": "#006064",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Architecture",
+            "pages": [
+              "architecture/overview",
+              "architecture/clean-architecture",
+              "architecture/domain-driven-design",
+              "architecture/modular-monolith"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/orders-module",
+              "concepts/domain-layer",
+              "concepts/application-layer",
+              "concepts/infrastructure-layer",
+              "concepts/presentation-layer"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/configuration",
+              "guides/database-setup",
+              "guides/websocket-events",
+              "guides/error-handling",
+              "guides/authentication"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api/overview",
+              "api/authentication"
+            ]
+          },
+          {
+            "group": "Orders",
+            "pages": [
+              "api/orders/list-orders",
+              "api/orders/get-order-detail",
+              "api/orders/ingest-order",
+              "api/orders/update-order-status",
+              "api/orders/webhook-update"
+            ]
+          },
+          {
+            "group": "WebSocket",
+            "pages": [
+              "api/websocket/events",
+              "api/websocket/connection"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Domain Model",
+        "groups": [
+          {
+            "group": "Entities",
+            "pages": [
+              "domain/entities/order-entity"
+            ]
+          },
+          {
+            "group": "Value Objects",
+            "pages": [
+              "domain/value-objects/order-status",
+              "domain/value-objects/order-priority",
+              "domain/value-objects/order-timers"
+            ]
+          },
+          {
+            "group": "Services",
+            "pages": [
+              "domain/services/order-state-machine"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Clean Architecture with strict layer separation",
+    "Hexagonal Architecture (Ports & Adapters pattern)",
+    "Domain-Driven Design with rich domain model",
+    "Real-time order updates via WebSocket",
+    "Order state machine with validated transitions",
+    "MongoDB persistence with explicit mapping",
+    "OpenAPI documentation with Swagger",
+    "BasicAuth authentication for webhooks",
+    "Modular monolith by feature",
+    "Value Objects for type safety"
+  ],
+  "publicApiSurface": [
+    "GET /api/v1/orders - List orders with filtering",
+    "GET /api/v1/orders/:id - Get order details",
+    "POST /api/v1/orders - Ingest new order (requires auth)",
+    "PATCH /api/v1/orders/:id/status - Update order status",
+    "POST /api/v1/webhooks/orders/status - Webhook for external status updates (requires auth)",
+    "WebSocket: order.created - New order ingested event",
+    "WebSocket: order.status.updated - Order status changed event"
+  ]
+}
